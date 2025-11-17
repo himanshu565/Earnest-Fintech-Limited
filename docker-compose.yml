@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: application_db    # ← Change this
+    environment:
+      POSTGRES_DB: application        # ← Change this
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 123456
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
